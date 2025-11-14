@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: merchant-waas-dashboard
+  namespace: dev
+  labels:
+    app: merchant-waas-dashboard
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: merchant-waas-dashboard
+  template:
+    metadata:
+      labels:
+        app: merchant-waas-dashboard
+    spec:
+      containers:
+      - name: merchant-waas-dashboard-api
+        image: cafeone.azurecr.io/merchant-waas-dashboard:dev-40194
+        # volumeMounts:
+        # - name: config
+        #   mountPath: /app/appsettings.json
+        #   subPath: appsettings.json 
+        ports:
+        - containerPort: 3000
+        resources:
+          requests:
+            memory: "200Mi"
+            cpu: "250m"
+          limits:
+            memory: "350Mi"
+            cpu: "500m"
+        imagePullPolicy: Always
+        # livenessProbe:
+        #   httpGet:
+        #     path: /api/Health/check
+        #     port: 3000
+        #   initialDelaySeconds: 30
+        #   periodSeconds: 10
+        # readinessProbe:
+        #   httpGet:
+        #     path: /api/Health/check
+        #     port: 3000
+        #   initialDelaySeconds: 5
+        #   periodSeconds: 10
+        env:
+        - name: NEXT_PUBLIC_BACKEND_URL
+          value: https://merchant-waas-staging.embedly.ng/api
+      # volumes:
+      # - name: config
+      #   secret:
+      #     secretName: waas-backoffice-frontend-config
+      #     items:
+      #     - key: appsettings.json
+      #       path: appsettings.json  

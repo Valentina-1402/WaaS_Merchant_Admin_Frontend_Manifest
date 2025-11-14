@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name:  merchant-waas-dashboard-ingress
+  namespace: staging
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  tls:
+  - hosts:
+    - merchant-waas-dashboard-staging.embedly.ng
+    secretName: central-bills-tls-secret
+  ingressClassName: nginx
+  rules:
+  - host: merchant-waas-dashboard-staging.embedly.ng
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name:  merchant-waas-dashboard
+            port:
+              number: 80
+
